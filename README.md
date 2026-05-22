@@ -4,9 +4,7 @@ This project is a production-grade Banking AI Assistant built using Retrieval-Au
 
 ## Live Links
 
-- GitHub Repository: https://github.com/yourusername/project
-- Live Application: https://your-app-url.com
-- Demo Video : https://...
+- GitHub Repository: https://github.com/Ayush-0001/nexusbank-ai
 
 ## Architecture & Data Flow
 
@@ -63,9 +61,39 @@ graph TD
 2. Install dependencies: `npm install`
 3. Start the React development server: `npm start`
 
-## Deployment (Railway)
+## Deployment
 
-Both services are configured to deploy on **[Railway](https://railway.app)**. Each folder has a `railway.json` with Nixpacks build settings.
+- **Backend** → [Render](https://render.com) (Web Service)
+- **Frontend** → [Vercel](https://vercel.com) (Static / SPA)
+
+### Backend (Render)
+1. Push the repo to GitHub.
+2. On Render, create a **New Web Service** and connect your repo.
+3. Set the **Root Directory** to `backend`.
+4. Render will auto-detect Node.js. Confirm:
+   - **Build Command**: `npm install`
+   - **Start Command**: `node server.js`
+5. Add environment variables:
+   ```
+   GEMINI_API_KEY=your_gemini_key
+   PINECONE_API_KEY=your_pinecone_key
+   PINECONE_INDEX=your_index_name
+   ```
+6. Deploy. Note the service URL (e.g. `https://nexusbank-api.onrender.com`).
+
+### Frontend (Vercel)
+1. On Vercel, import the same GitHub repo.
+2. Set the **Root Directory** to `frontend`.
+3. Vercel will auto-detect Create React App. Confirm:
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `build`
+4. Add an environment variable so the frontend knows the backend URL:
+   ```
+   REACT_APP_API_URL=https://nexusbank-api.onrender.com
+   ```
+5. Deploy. The included `vercel.json` handles SPA routing automatically.
+
+> **Note:** File uploads use `multer.memoryStorage()` for compatibility with Render's ephemeral filesystem (no persistent disk needed).
 
 ## Tech Stack
 
